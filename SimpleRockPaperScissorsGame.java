@@ -80,10 +80,10 @@ class HumanPlayer extends Player {
                 if (choice >= 1 && choice <= 3) {
                     valid = true;
                 } else {
-                    System.out.println(">> 🛑 Invalid Input! Please enter 1, 2, or 3 only.");
+                    System.out.println(">>  Invalid Input! Please enter 1, 2, or 3 only.");
                 }
             } catch (InputMismatchException e) {
-                System.out.println(">> ❌ Error: Input must be a valid number (1-3)! Try again.");
+                System.out.println(">>  Error: Input must be a valid number (1-3)! Try again.");
                 scanner.next(); // Clear the invalid input from the buffer
             }
         }
@@ -123,7 +123,7 @@ class ComputerPlayer extends Player {
 
             // Check for pattern: Repetition
             if (last == secondLast && secondLast == thirdLast) {
-                System.out.println(">> 🧠 Computer detects pattern: Countering " + getMoveName(last) + ".");
+                System.out.println(">>  Computer detects pattern: Countering " + getMoveName(last) + ".");
                 // Formula to counter: (Opponent's Move + 1) % 3
                 return (last + 1) % 3;
             }
@@ -176,7 +176,7 @@ public class SimpleRockPaperScissorsGame {
 
         // [CO1] ITERATIVE STATEMENT (Game Loop)
         while (playing) {
-            System.out.println("\n--- 💡 ROUND " + round + " --------------------");
+            System.out.println("\n---  ROUND " + round + " --------------------");
             
             int p1Move = p1.getMove(); 
             int p2Move = p2.getMove(); 
@@ -188,12 +188,12 @@ public class SimpleRockPaperScissorsGame {
             int result = RESULT_MATRIX[p1Move][p2Move];
             
             if (result == 0) {
-                System.out.println(">> 🤝 It's a TIE!");
+                System.out.println(">>  It's a TIE!");
             } else if (result == 1) {
-                System.out.println(">> 🎉 " + p1.getName() + " WINS this round!");
+                System.out.println(">>  " + p1.getName() + " WINS this round!");
                 p1.incrementScore();
             } else { 
-                System.out.println(">> 💻 Computer WINS this round!");
+                System.out.println(">>  Computer WINS this round!");
                 p2.incrementScore();
             }
 
@@ -211,7 +211,7 @@ public class SimpleRockPaperScissorsGame {
                 } else if (ans.equalsIgnoreCase("y")) {
                     validDecision = true; 
                 } else {
-                    System.out.println(">> 🚫 Invalid Choice! Please enter 'y' to continue or 'n' to quit.");
+                    System.out.println(">>  Invalid Choice! Please enter 'y' to continue or 'n' to quit.");
                 }
             }
             round++;
@@ -243,9 +243,9 @@ public class SimpleRockPaperScissorsGame {
         System.out.println("Computer: " + p2.getScore() + " Wins");
         
         if (p1.getScore() > p2.getScore())  
-            System.out.println("\n🥇 OVERALL WINNER: " + p1.getName() + "!");
+            System.out.println("\n OVERALL WINNER: " + p1.getName() + "!");
         else if (p2.getScore() > p1.getScore())  
-            System.out.println("\n🥇 OVERALL WINNER: Computer!");
+            System.out.println("\n OVERALL WINNER: Computer!");
         else  
             System.out.println("\nRESULT: It's an overall DRAW!");
         System.out.println("==========================================");
@@ -270,9 +270,10 @@ public class SimpleRockPaperScissorsGame {
             pw.println("Winner: " + winner);
             
             pw.close();
-            System.out.println("✅ Game Log saved to 'game_log.txt'");
+            System.out.println(" Game Log saved to 'game_log.txt'");
         } catch (IOException e) {
-            System.out.println("❌ Error saving file: " + e.getMessage());
+            System.out.println(" Error saving file: " + e.getMessage());
         }
     }
+
 }
